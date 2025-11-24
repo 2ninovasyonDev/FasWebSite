@@ -40,7 +40,7 @@ export default async function handler(req, res) {
 
     const mailOptions = {
       from: `"FAS Audit Web Form" <${process.env.EMAIL_USER}>`,
-      to: 'batukl89steam@gmail.com', // Alıcı
+      to: 'fasdestek@gmail.com', // Alıcı
       subject: `Yeni Teklif Talebi: ${userInfo.fullName}`,
       html: `
         <div style="font-family: Arial, sans-serif; padding: 20px; border: 1px solid #eee; border-radius: 5px;">
