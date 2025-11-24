@@ -1,0 +1,122 @@
+/* Google Fonts import'u en üstte kalmalı */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Raleway:wght@600;700&display=swap');
+
+/* Mevcut importlar - Importlar dosyanın en başında olmalıdır */
+@import "/assets/css/bootstrap.min.css";
+@import "/assets/css/animate.css";
+@import "/assets/css/app.css";
+@import "/assets/css/react-adjustment.css"; 
+@import "/assets/css/main.css";
+
+/* 1. EKSİK FONT VE RENK DEĞİŞKENLERİNİ TANIMLA */
+:root {
+  --font-inter: 'Inter', sans-serif; /* Font değişkeni ataması */
+  --primary-color: #1E6C93; /* Marka ana rengi - Orijinal görseldeki mavi */
+  --primary-hover: #145a7a; /* Buton hover rengi */
+}
+
+/* 2. ÖZEL DÜZELTMELER (OVERRIDES) */
+
+/* Font ailesini tüm siteye zorla (Fallback mekanizması ve eksik tanımlar için) */
+body, h1, h2, h3, h4, h5, h6, p, span, a, button, input, li {
+  font-family: var(--font-inter) !important;
+}
+
+/* Feature Grid Styles */
+.feature-item-hover:hover {
+  background-color: #f8fafc !important;
+}
+
+@media (max-width: 767px) {
+  .feature-item-hover {
+    border-right: none !important;
+  }
+}
+
+/* Hero Section Başlığı için Font Ayarı */
+.zubuz-hero-content h1 {
+  font-family: var(--font-inter) !important;
+  font-weight: 700; /* Daha kalın font */
+  letter-spacing: -1.5px; /* Harf aralığını biraz daraltarak modern görünüm */
+  color: #111; /* Tam siyah yerine koyu gri/siyah tonu */
+}
+
+.zubuz-hero-content p {
+  font-family: var(--font-inter) !important;
+  font-weight: 400;
+  color: #555; /* Okunabilirliği artırmak için */
+}
+
+.zubuz-default-content h2 {
+  font-family: var(--font-inter) !important;
+  font-weight: 700;
+  font-size: clamp(3rem, 4.2vw, 4.25rem);
+  line-height: 1.15;
+  letter-spacing: -1px;
+  margin: 0 0 1rem;
+}
+
+/* "Get Started" Buton Düzeltmesi */
+.zubuz-subscription-btn.three {
+  background-color: var(--primary-color) !important; /* Orijinal mavi tonu */
+  box-shadow: 0 10px 20px rgba(30, 108, 147, 0.2); /* Estetik gölge */
+  border-radius: 50px !important; /* Tam yuvarlak kenarlar */
+  transition: all 0.3s ease;
+  border: none;
+  font-family: var(--font-inter) !important;
+  font-weight: 600 !important;
+}
+
+.zubuz-subscription-btn.three:hover {
+  background-color: var(--primary-hover) !important;
+  transform: translateY(-2px); /* Hover efektinde yukarı hareket */
+  box-shadow: 0 15px 30px rgba(30, 108, 147, 0.3);
+}
+
+/* Input Alanı Düzeltmesi */
+.zubuz-subscribe-three input {
+  font-family: var(--font-inter) !important;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.05); /* Hafif gölge */
+  border: 1px solid #e5e5e5 !important;
+  padding-left: 30px; /* İkon için boşluk */
+}
+
+.zubuz-subscribe-three input:focus {
+  border-color: var(--primary-color) !important;
+  outline: none;
+}
+
+/* Input içindeki ikonun konumu */
+.zubuz-input-email {
+    top: 50% !important;
+    transform: translateY(-50%);
+    left: 25px !important;
+}
+
+/* Hizalama için Hero İçeriği */
+.zubuz-hero-content.center {
+    max-width: 950px; /* İçeriği biraz daha derli toplu tut */
+}
+
+/* Hero Section Fırça Darbesi Rengi Değişimi */
+.zubuz-title-shape {
+  /* Orijinal resmi maske olarak kullanarak arka plan rengini değiştiriyoruz */
+  background-color: #1E6C93 !important;
+  
+  -webkit-mask-image: url(/assets/images/v3/shape-v3-01.png);
+  mask-image: url(/assets/images/v3/shape-v3-01.png);
+  
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+
+.zubuz-title-shape img {
+  /* Resmi gizle ama yer kaplamasını sağla (layout için) */
+  opacity: 0 !important;
+}
