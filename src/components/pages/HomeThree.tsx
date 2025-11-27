@@ -2,7 +2,7 @@ import FAQSection from "../Section/Common/FAQ/FAQSection";
 import FooterSectionThree from "../Section/Common/Footer-3/FooterThree";
 import LinkedInFeed from "../Section/Common/LinkedInFeed/LinkedInFeed";
 import HomeHeader from "../Section/Common/Header/HomeHeader";
-import PricingSection from "../Section/Common/Pricing/Pricing";
+//import PricingSection from "../Section/Common/Pricing/Pricing";
 import Wrapper from "../Section/Common/Wrapper";
 import ContentSectionTwo from "../Section/Home-3/Content-2/ContentTwo";
 import ContentSection from "../Section/Home-3/Content/Content";
