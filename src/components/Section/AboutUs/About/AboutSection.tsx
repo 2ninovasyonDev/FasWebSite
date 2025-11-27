@@ -90,10 +90,10 @@ const AboutSection = () => {
               {/* 2. BÖLÜM: KGK */}
               <div className="row mb-5">
                 <div className="col-lg-4 mb-4 mb-lg-0">
-                  <h4 style={{ 
-                    fontSize: '1.25rem', 
-                    fontWeight: '700', 
-                    color: '#1E6C93', 
+                  <h4 style={{
+                    fontSize: '1.25rem',
+                    fontWeight: '700',
+                    color: '#1E6C93',
                     borderLeft: '4px solid #1E6C93',
                     paddingLeft: '15px',
                     lineHeight: '1.4'
@@ -124,10 +124,10 @@ const AboutSection = () => {
               {/* 3. BÖLÜM: TTK */}
               <div className="row mb-5">
                 <div className="col-lg-4 mb-4 mb-lg-0">
-                  <h4 style={{ 
-                    fontSize: '1.25rem', 
-                    fontWeight: '700', 
-                    color: '#1E6C93', 
+                  <h4 style={{
+                    fontSize: '1.25rem',
+                    fontWeight: '700',
+                    color: '#1E6C93',
                     borderLeft: '4px solid #1E6C93',
                     paddingLeft: '15px',
                     lineHeight: '1.4'
@@ -140,7 +140,7 @@ const AboutSection = () => {
                     1 Temmuz 2012'de yürürlüğe giren <strong>6102 sayılı TTK</strong>, bağımsız denetimi şirketler hukuku ve finansal raporlamanın merkezine yerleştirmiştir. Bu düzenleme ile; gerçek ve güvenilir finansal bilgi üretilmesi, kurumsal yönetimin güçlendirilmesi ve paydaşlara karşı hesap verebilirlik amaçlanmıştır.
                   </p>
                   <p style={{ fontSize: '1.05rem', lineHeight: '1.7', color: '#4b5563', backgroundColor: '#fff', padding: '15px', borderLeft: '3px solid #cbd5e1', borderRadius: '0 8px 8px 0' }}>
-                     TTK'nın bağımsız denetimi zorunlu kılmasıyla birlikte, <strong>17.000'i aşkın işletme</strong> denetim kapsamına girmiş ve böylece Türkiye'de denetim mesleği hem nitelik hem ölçek açısından uluslararası standartlarla aynı seviyeye yaklaşmıştır.
+                    TTK'nın bağımsız denetimi zorunlu kılmasıyla birlikte, <strong>17.000'i aşkın işletme</strong> denetim kapsamına girmiş ve böylece Türkiye'de denetim mesleği hem nitelik hem ölçek açısından uluslararası standartlarla aynı seviyeye yaklaşmıştır.
                   </p>
                 </div>
               </div>
@@ -148,10 +148,10 @@ const AboutSection = () => {
               {/* 4. BÖLÜM: SERMAYE VE "BU SAYEDE" KISMI */}
               <div className="row">
                 <div className="col-lg-4 mb-4 mb-lg-0">
-                   <h4 style={{ 
-                    fontSize: '1.25rem', 
-                    fontWeight: '700', 
-                    color: '#1E6C93', 
+                  <h4 style={{
+                    fontSize: '1.25rem',
+                    fontWeight: '700',
+                    color: '#1E6C93',
                     borderLeft: '4px solid #1E6C93',
                     paddingLeft: '15px',
                     lineHeight: '1.4'
@@ -174,23 +174,24 @@ const AboutSection = () => {
                         "Dış kaynak maliyeti düşmektedir"
                       ].map((benefit, index) => (
                         <div key={index} className="col-md-6">
-                          <div style={{ 
-                            display: 'flex', 
-                            alignItems: 'center', 
-                            backgroundColor: '#fff', 
-                            padding: '12px 15px', 
-                            borderRadius: '8px', 
-                            border: '1px solid #e5e7eb' 
+                          <div style={{
+                            display: 'flex',
+                            alignItems: 'center',
+                            backgroundColor: '#fff',
+                            padding: '12px 15px',
+                            borderRadius: '8px',
+                            border: '1px solid #e5e7eb',
+                            height: '100%'
                           }}>
-                            <span style={{ 
-                              display: 'flex', 
-                              alignItems: 'center', 
-                              justifyContent: 'center', 
-                              width: '24px', 
-                              height: '24px', 
-                              backgroundColor: '#e0f2fe', 
-                              color: '#1E6C93', 
-                              borderRadius: '50%', 
+                            <span style={{
+                              display: 'flex',
+                              alignItems: 'center',
+                              justifyContent: 'center',
+                              width: '24px',
+                              height: '24px',
+                              backgroundColor: '#e0f2fe',
+                              color: '#1E6C93',
+                              borderRadius: '50%',
                               marginRight: '12px',
                               fontSize: '12px'
                             }}>✓</span>
@@ -210,7 +211,7 @@ const AboutSection = () => {
             </div>
           </div>
         </div>
-        
+
       </div>
     </div>
   );

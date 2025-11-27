@@ -1,11 +1,11 @@
 import { Link } from "react-router-dom";
 
- 
+
 
 const SerciveCard = ({ title, description, icon, link }: any) => {
   return (
     <div className="col-xl-4 col-md-6">
-      <div className="zubuz-iconbox-wrap-left iconbox-left-border">
+      <div className="zubuz-iconbox-wrap-left iconbox-left-border h-100">
         <div className="zubuz-iconbox-icon none-bg">
           <img src={icon} alt="" />
         </div>

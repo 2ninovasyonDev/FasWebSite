@@ -7,7 +7,7 @@ import Wrapper from "../Section/Common/Wrapper";
 const Egitimler = () => {
   return (
     <Wrapper>
-      <Header />
+      <Header customLogo="/assets/images/logo/egitim_logo.png" />
       <PageHeader title="Eğitim Programlarımız" />
       <EgitimlerSection />
       <Footer />

@@ -1,9 +1,9 @@
- 
-import { Link } from "react-router-dom"; 
+
+import { Link } from "react-router-dom";
 import SerciveCard from "../../../Ui/Cards/Sercive";
 import service_data from "../../../../db/service-data";
 const ServiceSection = () => {
-  
+
 
   return (
     <div className="section zubuz-section-padding3">
@@ -22,7 +22,7 @@ const ServiceSection = () => {
             </div>
           </div>
         </div>
-        <div className="row">
+        <div className="row gy-4">
           {service_data.slice(0, 6)?.map((service, index) => (
             <SerciveCard
               key={index}
