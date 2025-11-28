@@ -160,18 +160,18 @@ const Header = ({ customLogo }: { customLogo?: string }) => {
               </div>
               <ul className="site-menu-main" onClick={menuMainClickHandler}>
                 <li className="nav-item">
-                  <Link to="/tanitim" className="nav-link-item">
-                    Tanıtım
-                  </Link>
-                </li>
-                <li className="nav-item">
                   <Link to="/hakkimizda" className="nav-link-item">
                     Hakkımızda
                   </Link>
                 </li>
                 <li className="nav-item">
-                  <Link to="/modullerimiz" className="nav-link-item">
-                    Modüllerimiz
+                  <Link to="/tanitim" className="nav-link-item">
+                    Tanıtım
+                  </Link>
+                </li>
+                <li className="nav-item">
+                  <Link to="/denetim-araclari" className="nav-link-item" style={{ whiteSpace: 'nowrap' }}>
+                    Denetim Araçları
                   </Link>
                 </li>
                 <li className="nav-item">

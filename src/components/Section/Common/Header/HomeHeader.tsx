@@ -1,12 +1,12 @@
 
-import { useEffect,  useState } from "react";
+import { useEffect, useState } from "react";
 import { FaAngleLeft } from "react-icons/fa";
 import { Link } from "react-router-dom";
 import BrandLogo from "../../../Ui/Logo/BrandLogo";
 
 const HomeHeader = ({ logoSrc }: any) => {
- 
- 
+
+
   const [isActive, setIsActive] = useState<boolean>(false);
   const [subMenuArray, setSubMenuArray] = useState<string[]>([]);
   const [subMenuTextArray, setSubMenuTextArray] = useState<string[]>([]);
@@ -25,40 +25,40 @@ const HomeHeader = ({ logoSrc }: any) => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
- 
+
   const menuMainClickHandler = (e: React.MouseEvent<HTMLElement>) => {
     if (typeof window !== "undefined" && window.innerWidth <= 991) {
       const target = e.target as HTMLElement;
       const hasChildren = target.closest(".nav-item-has-children") as HTMLElement | null;
-  
+
       if (hasChildren) {
         e.preventDefault();
-  
+
         const subMenu = hasChildren.querySelector(":scope > .sub-menu") as HTMLElement | null;
         const dropTrigger = hasChildren.querySelector(":scope > .drop-trigger") as HTMLElement | null;
-        
+
         if (subMenu && dropTrigger) {
           // Store submenu ID and text
           const submenuId = subMenu.id;
           const menuTitle = dropTrigger.textContent || "";
-  
+
           // Activate the submenu
           setSubMenuArray((prev) => [...prev, submenuId]);
           setSubMenuTextArray((prev) => [...prev, menuTitle]);
-  
+
           subMenu.classList.add("active");
           subMenu.style.animation = "slideLeft 0.5s ease forwards";
-  
+
           const titleElement = document.querySelector(".current-menu-title") as HTMLElement | null;
           if (titleElement) titleElement.innerHTML = menuTitle;
-  
+
           const mobileMenuHead = document.querySelector(".mobile-menu-head") as HTMLElement | null;
           if (mobileMenuHead) mobileMenuHead.classList.add("active");
         }
       }
     }
   };
-   
+
   const goBackClickHandler = () => {
     const lastItem = subMenuArray.slice(-1)[0];
     const lastItemText = subMenuTextArray.slice(-2)[0];
@@ -103,14 +103,14 @@ const HomeHeader = ({ logoSrc }: any) => {
     if (goBack) goBack.classList.remove("active");
   };
 
-  
+
 
   const toggleMenu = () => {
     setIsActive((prev) => !prev);
     const overlay = document.querySelector(".menu-overlay");
     overlay?.classList.toggle("active");
   };
- 
+
 
   useEffect(() => {
     const handleResize = () => {
@@ -148,25 +148,25 @@ const HomeHeader = ({ logoSrc }: any) => {
                   className="mobile-menu-close"
                   onClick={closeMenuClickHandler}
                 >
-                  
+
                   &times;
                 </div>
               </div>
 
               <ul className="site-menu-main" onClick={menuMainClickHandler}>
                 <li className="nav-item">
-                  <Link to="/tanitim" className="nav-link-item">
-                    Tanıtım
-                  </Link>
-                </li>
-                <li className="nav-item">
                   <Link to="/hakkimizda" className="nav-link-item">
                     Hakkımızda
                   </Link>
                 </li>
                 <li className="nav-item">
-                  <Link to="/modullerimiz" className="nav-link-item">
-                    Modüllerimiz
+                  <Link to="/tanitim" className="nav-link-item">
+                    Tanıtım
+                  </Link>
+                </li>
+                <li className="nav-item">
+                  <Link to="/denetim-araclari" className="nav-link-item" style={{ whiteSpace: 'nowrap' }}>
+                    Denetim Araçları
                   </Link>
                 </li>
                 <li className="nav-item">

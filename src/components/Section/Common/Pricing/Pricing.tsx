@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from "react";
+import { useState } from "react";
 import { Modal, Button, Form, Spinner, Alert } from "react-bootstrap";
 
 const PricingSection = () => {
@@ -18,61 +18,7 @@ const PricingSection = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
 
-  // Drag Scroll State
-  const scrollContainerRef = useRef<HTMLDivElement>(null);
-  const [isDragging, setIsDragging] = useState(false);
-  const [startX, setStartX] = useState(0);
-  const [scrollLeft, setScrollLeft] = useState(0);
-  const [visibleIndices, setVisibleIndices] = useState<number[]>([]);
 
-  // Check visibility on scroll/resize
-  const checkVisibility = () => {
-    if (!scrollContainerRef.current) return;
-    const container = scrollContainerRef.current;
-    const { scrollLeft, clientWidth } = container;
-    const itemWidth = 320;
-    const gap = 30;
-    const totalItemWidth = itemWidth + gap;
-    const paddingLeft = 5;
-
-    const newVisibleIndices: number[] = [];
-
-    pricingModules.forEach((_, index) => {
-      const itemStart = paddingLeft + index * totalItemWidth;
-      const itemEnd = itemStart + itemWidth;
-
-      const viewStart = scrollLeft;
-      const viewEnd = scrollLeft + clientWidth;
-
-      // Check intersection
-      if (itemEnd > viewStart && itemStart < viewEnd) {
-        const visibleStart = Math.max(itemStart, viewStart);
-        const visibleEnd = Math.min(itemEnd, viewEnd);
-        const visibleWidth = visibleEnd - visibleStart;
-
-        // Consider visible if more than 40% is shown
-        if (visibleWidth > itemWidth * 0.4) {
-          newVisibleIndices.push(index);
-        }
-      }
-    });
-
-    setVisibleIndices(newVisibleIndices);
-  };
-
-  useEffect(() => {
-    const container = scrollContainerRef.current;
-    if (container) {
-      container.addEventListener('scroll', checkVisibility);
-      // Initial check
-      checkVisibility();
-      window.addEventListener('resize', checkVisibility);
-    }
-    return () => {
-      if (container) container.removeEventListener('scroll', checkVisibility);
-      window.removeEventListener('resize', checkVisibility);
-    };
-  }, []);
 
   const pricingModules = [
     {
@@ -178,77 +124,17 @@ const PricingSection = () => {
     }
   };
 
-  // Drag Scroll Handlers
-  const handleMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (scrollContainerRef.current) {
-      setIsDragging(true);
-      setStartX(e.pageX - scrollContainerRef.current.offsetLeft);
-      setScrollLeft(scrollContainerRef.current.scrollLeft);
-    }
-  };
 
-  const handleMouseLeave = () => {
-    setIsDragging(false);
-  };
-
-  const handleMouseUp = () => {
-    setIsDragging(false);
-  };
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!isDragging || !scrollContainerRef.current) return;
-    e.preventDefault();
-    const x = e.pageX - scrollContainerRef.current.offsetLeft;
-    const walk = (x - startX) * 1.5; // Adjust scroll speed
-    scrollContainerRef.current.scrollLeft = scrollLeft - walk;
-  };
 
   return (
     <div className="section zubuz-section-padding3">
       <div className="container">
 
-        {/* Custom Scrollbar Styles - Hidden but functional */}
-        <style>
-          {`
-            .pricing-scroll-container {
-              -ms-overflow-style: none;  /* IE and Edge */
-              scrollbar-width: none;  /* Firefox */
-            }
-            .pricing-scroll-container::-webkit-scrollbar {
-              display: none;
-            }
-          `}
-        </style>
-
-        <div
-          className="pricing-scroll-container"
-          ref={scrollContainerRef}
-          onMouseDown={handleMouseDown}
-          onMouseLeave={handleMouseLeave}
-          onMouseUp={handleMouseUp}
-          onMouseMove={handleMouseMove}
-          style={{
-            display: 'flex',
-            overflowX: 'auto',
-            gap: '30px',
-            paddingBottom: '30px',
-            scrollSnapType: isDragging ? 'none' : 'x mandatory',
-            WebkitOverflowScrolling: 'touch',
-            padding: '10px 5px 30px 5px',
-            cursor: isDragging ? 'grabbing' : 'grab',
-            userSelect: 'none'
-          }}
-        >
+        <div className="row">
           {pricingModules.map((module, index) => {
             const isSelected = selectedModules.includes(module.title);
             return (
-              <div
-                key={index}
-                style={{
-                  flex: '0 0 320px',
-                  scrollSnapAlign: 'start'
-                }}
-              >
+              <div key={index} className="col-xl-3 col-md-6 mb-4">
                 <div
                   className={`zubuz-pricing-wrap ${hoveredIndex === index || isSelected ? "active" : ""}`}
                   onMouseEnter={() => setHoveredIndex(index)}
@@ -292,35 +178,6 @@ const PricingSection = () => {
               </div>
             );
           })}
-        </div>
-
-        {/* Pagination Dots */}
-        <div className="d-flex justify-content-center mt-4 gap-2">
-          {pricingModules.map((_, index) => (
-            <div
-              key={index}
-              onClick={() => {
-                if (scrollContainerRef.current) {
-                  const itemWidth = 320;
-                  const gap = 30;
-                  const totalItemWidth = itemWidth + gap;
-                  scrollContainerRef.current.scrollTo({
-                    left: index * totalItemWidth,
-                    behavior: 'smooth'
-                  });
-                }
-              }}
-              style={{
-                width: visibleIndices.includes(index) ? '12px' : '10px',
-                height: visibleIndices.includes(index) ? '12px' : '10px',
-                borderRadius: '50%',
-                backgroundColor: visibleIndices.includes(index) ? '#106C9D' : '#e0e0e0',
-                transition: 'all 0.3s ease',
-                cursor: 'pointer',
-                opacity: visibleIndices.includes(index) ? 1 : 0.6
-              }}
-            />
-          ))}
         </div>
 
         {/* Teklif Alma Alanı - Modernize Edilmiş Tasarım */}

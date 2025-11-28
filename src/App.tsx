@@ -6,7 +6,7 @@ import Service from "./components/pages/Service";
 import SingleService from "./components/pages/SingleService";
 import Team from "./components/pages/Team";
 import SingleTeam from "./components/pages/SingleTeam";
-import Portfolio from "./components/pages/PortfolioGrid"; 
+import Portfolio from "./components/pages/PortfolioGrid";
 import PortfolioClassicArea from "./components/pages/PortfolioClassic";
 import SinglePortfolio from "./components/pages/SinglePortfolio";
 import Contactus from "./components/pages/Contactus";
@@ -23,9 +23,9 @@ import Tanitim from "./components/pages/Tanitim";
 
 const router = createBrowserRouter([
 	{ path: "/", element: <HomeThree /> },
-	{ path: "/tanitim", element: <Tanitim /> },
-	{ path: "/hakkimizda", element: <Aboutus /> },
-	{ path: "/modullerimiz", element: <Pricing /> },
+	{ path: "/hakkimizda", element: <Tanitim /> },
+	{ path: "/tanitim", element: <Aboutus /> },
+	{ path: "/denetim-araclari", element: <Pricing /> },
 	{ path: "/hizmetler", element: <Service /> },
 	{ path: "/hizmet-detay", element: <SingleService /> },
 	{ path: "/ekip", element: <Team /> },
