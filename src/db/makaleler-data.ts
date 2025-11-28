@@ -27,6 +27,13 @@ export const articles: Article[] = [
     shortDescription: 'Bulut bilişim ortamında stok hesaplarının denetimi üzerine örnek uygulama çalışması.',
     pdfPath: '/pdf/Bulut.pdf',
     category: 'Bulut Bilişim'
+  },
+  {
+    id: 'fas-sunu',
+    title: 'FAS Sunu',
+    shortDescription: 'FAS Sunumu ve ilgili detaylar.',
+    pdfPath: '/pdf/fas_sunu.pdf',
+    category: 'FAS Sunum'
   }
 ];
 
