@@ -4,7 +4,7 @@ import { Modal, Button, Form, Spinner, Alert } from "react-bootstrap";
 const PricingSection = () => {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const [selectedModules, setSelectedModules] = useState<string[]>([]);
-  const [companyCount, setCompanyCount] = useState<number>(1);
+  const [companyCount, setCompanyCount] = useState<number>(5);
   const [showModal, setShowModal] = useState(false);
 
   // Form State
@@ -207,7 +207,7 @@ const PricingSection = () => {
                       <div className="input-group">
                         <input
                           type="number"
-                          min="1"
+                          min="5"
                           className="form-control form-control-lg"
                           style={{
                             border: '2px solid #e0e0e0',
@@ -217,7 +217,7 @@ const PricingSection = () => {
                             fontSize: '18px'
                           }}
                           value={companyCount}
-                          onChange={(e) => setCompanyCount(Number.parseInt(e.target.value) || 1)}
+                          onChange={(e) => setCompanyCount(Number.parseInt(e.target.value) || 5)}
                         />
                       </div>
                     </div>
