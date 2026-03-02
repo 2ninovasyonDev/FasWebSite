@@ -1,14 +1,14 @@
 import { useState } from 'react';
-import { 
-  FaFileSignature, 
-  FaSearch, 
-  FaShieldAlt, 
-  FaChartBar, 
-  FaFileAlt, 
-  FaBalanceScale, 
-  FaChartPie, 
-  FaChartLine, 
-  FaCheckCircle, 
+import {
+  FaFileSignature,
+  FaSearch,
+  FaShieldAlt,
+  FaChartBar,
+  FaFileAlt,
+  FaBalanceScale,
+  FaChartPie,
+  FaChartLine,
+  FaCheckCircle,
   FaArrowRight,
   FaCloud,
   FaCogs,
@@ -210,11 +210,10 @@ const TanitimSection = () => {
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`btn rounded-pill px-4 py-2 fw-bold transition-all ${
-                activeTab === tab.id
+              className={`btn rounded-pill px-4 py-2 fw-bold transition-all ${activeTab === tab.id
                   ? 'btn-dark shadow'
                   : 'btn-white text-secondary border'
-              }`}
+                }`}
               style={{ transition: 'all 0.3s ease' }}
             >
               {tab.label}
@@ -225,68 +224,57 @@ const TanitimSection = () => {
 
       {/* Content Area */}
       <div className="container">
-        
+
         {/* Audit Process Tab */}
         {activeTab === 'audit-process' && (
           <div className="animate-fade-in">
-             <div className="zubuz-section-title text-center mb-5">
-               <h2>Kapsamlı Denetim Yolculuğu</h2>
-               <p>FAS, bağımsız denetim sürecinin her adımını titizlikle yönetmeniz için tasarlanmıştır.</p>
-             </div>
+            <div className="zubuz-section-title text-center mb-5">
+              <h2>Kapsamlı Denetim Yolculuğu</h2>
+              <p>FAS, bağımsız denetim sürecinin her adımını titizlikle yönetmeniz için tasarlanmıştır.</p>
+            </div>
 
-             <div className="audit-steps-wrapper">
-               {auditSteps.map((step, index) => (
-                 <div key={step.id} className="row align-items-center mb-5 pb-5 border-bottom border-light">
-                   {/* Left Side (Text) - Alternates */}
-                   <div className={`col-lg-6 mb-4 mb-lg-0 ${index % 2 === 1 ? 'order-lg-2 ps-lg-5' : 'pe-lg-5'}`}>
-                     <div className="d-flex align-items-center mb-3">
-                       <div className="icon-box bg-primary bg-opacity-10 text-primary rounded p-3 me-3">
-                         <step.icon size={24} />
-                       </div>
-                       <span className="h5 text-primary mb-0">Adım {step.id}</span>
-                     </div>
-                     <h3 className="fw-bold mb-3">{step.title}</h3>
-                     <p className="text-muted mb-4">{step.description}</p>
-                     <ul className="list-unstyled">
-                        {step.details.map((detail) => (
-                          <li key={detail} className="d-flex align-items-center mb-2">
-                            <FaCheckCircle className="text-success me-2 flex-shrink-0" />
-                            <span>{detail}</span>
-                          </li>
-                        ))}
-                     </ul>
-                   </div>
+            <div className="audit-steps-wrapper">
+              {auditSteps.map((step, index) => (
+                <div key={step.id} className="row align-items-center mb-5 pb-5 border-bottom border-light">
+                  {/* Left Side (Text) - Alternates */}
+                  <div className={`col-lg-6 mb-4 mb-lg-0 ${index % 2 === 1 ? 'order-lg-2 ps-lg-5' : 'pe-lg-5'}`}>
+                    <div className="d-flex align-items-center mb-3">
+                      <div className="icon-box bg-primary bg-opacity-10 text-primary rounded p-3 me-3">
+                        <step.icon size={24} />
+                      </div>
+                      <span className="h5 text-primary mb-0">Adım {step.id}</span>
+                    </div>
+                    <h3 className="fw-bold mb-3">{step.title}</h3>
+                    <p className="text-muted mb-4">{step.description}</p>
+                    <ul className="list-unstyled">
+                      {step.details.map((detail) => (
+                        <li key={detail} className="d-flex align-items-center mb-2">
+                          <FaCheckCircle className="text-success me-2 flex-shrink-0" />
+                          <span>{detail}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
 
-                   {/* Right Side (Solution Card) - Alternates */}
-                   <div className={`col-lg-6 ${index % 2 === 1 ? 'order-lg-1' : ''}`}>
-                     <div className="card border-0 shadow-lg hover-lift overflow-hidden h-100" style={{ borderRadius: '20px' }}>
-                       <div className="card-header bg-dark text-white p-4 border-0">
-                         <div className="d-flex justify-content-between align-items-center">
-                           <div className="d-flex align-items-center gap-3">
-                              <div className="bg-white bg-opacity-10 p-2 rounded">
-                                <step.icon className="text-info" />
-                              </div>
-                              <h5 className="mb-0 text-white">{step.fasSolution.title}</h5>
-                           </div>
-                           <FaArrowRight className="text-muted" />
-                         </div>
-                       </div>
-                       <div className="card-body p-4 bg-white">
-                         <p className="card-text text-muted mb-4">{step.fasSolution.description}</p>
-                         <div className="bg-light p-3 rounded">
-                           {step.fasSolution.features.map((feature) => (
-                             <div key={feature} className="d-flex align-items-start mb-2 last-mb-0">
-                               <FaCheckCircle className="text-primary me-2 mt-1 flex-shrink-0" size={14} />
-                               <small className="text-dark fw-medium">{feature}</small>
-                             </div>
-                           ))}
-                         </div>
-                       </div>
-                     </div>
-                   </div>
-                 </div>
-               ))}
-             </div>
+                  {/* Right Side (Solution Image) - Alternates */}
+                  <div className={`col-lg-6 ${index % 2 === 1 ? 'order-lg-1' : ''}`}>
+                    <div className="hover-lift overflow-hidden h-100" style={{ borderRadius: '20px' }}>
+                      <img
+                        src={`/assets/images/notebooklm/unnamed (${step.id}).png`}
+                        alt={step.fasSolution.title}
+                        style={{
+                          width: '100%',
+                          height: '100%',
+                          objectFit: 'cover',
+                          borderRadius: '20px',
+                          boxShadow: '0 10px 40px rgba(0,0,0,0.12)',
+                        }}
+                      />
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         )}
 
@@ -296,11 +284,11 @@ const TanitimSection = () => {
             <div className="col-lg-10">
               <div className="card border-0 shadow-lg overflow-hidden" style={{ borderRadius: '30px' }}>
                 <div className="bg-primary p-5 text-white text-center position-relative overflow-hidden">
-                   <div className="position-relative z-1">
-                      <FaChartPie size={60} className="mb-4 text-white opacity-75" />
-                      <h2 className="display-5 fw-bold text-white mb-3">TFRS Dönüşüm</h2>
-                      <p className="lead text-white-50">Uluslararası Finansal Raporlama Standartlarına tam uyum.</p>
-                   </div>
+                  <div className="position-relative z-1">
+                    <FaChartPie size={60} className="mb-4 text-white opacity-75" />
+                    <h2 className="display-5 fw-bold text-white mb-3">TFRS Dönüşüm</h2>
+                    <p className="lead text-white-50">Uluslararası Finansal Raporlama Standartlarına tam uyum.</p>
+                  </div>
                 </div>
                 <div className="card-body p-5">
                   <p className="lead text-center text-muted mb-5">
@@ -329,14 +317,14 @@ const TanitimSection = () => {
         {/* BOBI Tab */}
         {activeTab === 'bobi' && (
           <div className="row justify-content-center animate-fade-in">
-             <div className="col-lg-10">
+            <div className="col-lg-10">
               <div className="card border-0 shadow-lg overflow-hidden" style={{ borderRadius: '30px' }}>
                 <div className="bg-success p-5 text-white text-center position-relative overflow-hidden">
-                   <div className="position-relative z-1">
-                      <FaChartLine size={60} className="mb-4 text-white opacity-75" />
-                      <h2 className="display-5 fw-bold text-white mb-3">BOBİ FRS Dönüşüm</h2>
-                      <p className="lead text-white-50">Büyük ve Orta Boy İşletmeler için Finansal Raporlama Standardı.</p>
-                   </div>
+                  <div className="position-relative z-1">
+                    <FaChartLine size={60} className="mb-4 text-white opacity-75" />
+                    <h2 className="display-5 fw-bold text-white mb-3">BOBİ FRS Dönüşüm</h2>
+                    <p className="lead text-white-50">Büyük ve Orta Boy İşletmeler için Finansal Raporlama Standardı.</p>
+                  </div>
                 </div>
                 <div className="card-body p-5">
                   <p className="lead text-center text-muted mb-5">
@@ -366,13 +354,13 @@ const TanitimSection = () => {
         {activeTab === 'fas' && (
           <div className="row justify-content-center animate-fade-in">
             <div className="col-lg-10">
-              
+
               {/* Intro Card */}
               <div className="card border-0 shadow-lg mb-5 overflow-hidden" style={{ borderRadius: '30px' }}>
                 <div className="bg-dark p-5 text-white text-center position-relative overflow-hidden">
                   <div className="position-relative z-1">
                     <div className="d-inline-flex align-items-center gap-2 px-4 py-2 rounded-pill mb-4" style={{ backgroundColor: 'rgba(255, 255, 255, 0.1)', backdropFilter: 'blur(5px)' }}>
-                      <span className="d-inline-block rounded-circle bg-success" style={{width: '6px', height: '6px'}}></span>
+                      <span className="d-inline-block rounded-circle bg-success" style={{ width: '6px', height: '6px' }}></span>
                       <span className="fw-bold text-sm text-white">TÜBİTAK Destekli Proje</span>
                     </div>
                     <h2 className="display-5 fw-bold text-white mb-3">FAS Bağımsız Denetim Yazılımı</h2>
@@ -387,8 +375,8 @@ const TanitimSection = () => {
                     <div className="col-md-6">
                       <div className="p-4 bg-light rounded-4 h-100">
                         <div className="d-flex align-items-center gap-3 mb-3">
-                           <FaProjectDiagram size={24} className="text-dark" />
-                           <h4 className="fw-bold mb-0 text-dark">Proje Kapsamı</h4>
+                          <FaProjectDiagram size={24} className="text-dark" />
+                          <h4 className="fw-bold mb-0 text-dark">Proje Kapsamı</h4>
                         </div>
                         <p className="text-muted mb-3">
                           Denetime tabi şirketlerin finansal tablolarının Uluslararası denetim standartlarıyla uyumlu Türkiye Denetim Standartları kapsamında bağımsız denetiminin yapılmasını sağlayan akıllı karar destek sistemi.
@@ -401,8 +389,8 @@ const TanitimSection = () => {
                     <div className="col-md-6">
                       <div className="p-4 bg-light rounded-4 h-100">
                         <div className="d-flex align-items-center gap-3 mb-3">
-                           <FaServer size={24} className="text-dark" />
-                           <h4 className="fw-bold mb-0 text-dark">Teknolojik Altyapı</h4>
+                          <FaServer size={24} className="text-dark" />
+                          <h4 className="fw-bold mb-0 text-dark">Teknolojik Altyapı</h4>
                         </div>
                         <p className="text-muted mb-3">
                           XBRL ve e-Defter entegrasyonu ile tam otomatik veri akışı. Bulut tabanlı mimari sayesinde mekan bağımsız çalışma özgürlüğü.
@@ -419,12 +407,12 @@ const TanitimSection = () => {
               {/* Innovative Aspects */}
               <div className="mb-5">
                 <div className="text-center mb-4">
-                   <h3 className="fw-bold">Yenilikçi Yönleri ve Üstünlükleri</h3>
-                   <p className="text-muted mx-auto" style={{maxWidth: '700px'}}>
-                     Uzmanların bilgi birikimlerinin bir yazılım üzerinden kurallar ile kontrol edilebilir olması daha önceden yapılmış uygulamaları olsa da, Türkiye için yeni bir uygulamadır. Bu yaklaşım sayesinde en güncel kurallara homojen bir şekilde erişim sağlanmış olacaktır.
-                   </p>
+                  <h3 className="fw-bold">Yenilikçi Yönleri ve Üstünlükleri</h3>
+                  <p className="text-muted mx-auto" style={{ maxWidth: '700px' }}>
+                    Uzmanların bilgi birikimlerinin bir yazılım üzerinden kurallar ile kontrol edilebilir olması daha önceden yapılmış uygulamaları olsa da, Türkiye için yeni bir uygulamadır. Bu yaklaşım sayesinde en güncel kurallara homojen bir şekilde erişim sağlanmış olacaktır.
+                  </p>
                 </div>
-                
+
                 <div className="row g-3">
                   {[
                     { title: 'Bulut Teknolojisi', desc: 'Bulut üzerinde çalışma ve depolama imkanı', icon: FaCloud },
@@ -437,9 +425,9 @@ const TanitimSection = () => {
                     { title: 'Kalite Kontrol', desc: 'Entegre kalite kontrol ve denetim izi', icon: FaAward },
                   ].map((item) => (
                     <div key={item.title} className="col-md-3 col-sm-6">
-                      <div className="card h-100 border-0 shadow-sm bg-white hover-lift text-center p-4" style={{borderRadius: '20px'}}>
-                        <div className="mb-3 mx-auto rounded-circle d-flex align-items-center justify-content-center" style={{width: '60px', height: '60px', backgroundColor: 'rgba(30, 108, 147, 0.1)', color: '#1E6C93'}}>
-                           <item.icon size={28} />
+                      <div className="card h-100 border-0 shadow-sm bg-white hover-lift text-center p-4" style={{ borderRadius: '20px' }}>
+                        <div className="mb-3 mx-auto rounded-circle d-flex align-items-center justify-content-center" style={{ width: '60px', height: '60px', backgroundColor: 'rgba(30, 108, 147, 0.1)', color: '#1E6C93' }}>
+                          <item.icon size={28} />
                         </div>
                         <h5 className="fw-bold text-dark text-sm mb-2">{item.title}</h5>
                         <p className="text-muted small mb-0">{item.desc}</p>
@@ -451,45 +439,45 @@ const TanitimSection = () => {
 
               {/* Process Breakdown Grid */}
               <div className="card border-0 shadow-lg overflow-hidden mb-5" style={{ borderRadius: '30px' }}>
-                 <div className="card-header bg-light border-0 p-4">
-                    <h3 className="fw-bold text-center mb-0">FAS Modülleri ve İşlevleri</h3>
-                 </div>
-                 <div className="card-body p-0">
-                    <div className="row g-0">
-                       {[
-                          { title: 'Müşteri Kabul', desc: 'TDS çerçevesinde müşterinin kabulü ya da reddedilmesi süreçleri.' },
-                          { title: 'Denetim Dosyası', desc: 'Denetim döneminin oluşturulması ve dosya yönetimi.' },
-                          { title: 'Ön Çalışma ve Planlama', desc: 'TDS kapsamında çalışma planı ve ekip görevlendirmesi.' },
-                          { title: 'Risk Anketi', desc: 'TFRS, İşletme Çevresi, Nakit Döngüsü gibi konularda risk tespiti.' },
-                          { title: 'Risk Değerlendirme', desc: 'Risklerin hesaplarla ilişkisi, maddi doğruluk/kontrol testi kararları.' },
-                          { title: 'Kontrol Testi', desc: 'Risklere yönelik sonuçların değerlendirilmesi.' },
-                          { title: 'Maddi Doğruluk Testleri', desc: 'Entegre programlardan aktarılan veriler üzerinde işlem yapılması.' },
-                          { title: 'Çalışma Mizanı', desc: 'Veriler üzerinden otomatik mizan ve mali tablo oluşturma.' },
-                          { title: 'Düzeltme İşlemleri', desc: 'Mali tablo dönüşümü için otomatik düzeltme fişleri.' },
-                          { title: 'Raporlama', desc: 'Bilanço sonrası olaylar, süreklilik analizi ve otomatik rapor üretimi.' },
-                       ].map((modul) => (
-                          <div key={modul.title} className="col-md-6 p-4 border-bottom border-end-md">
-                             <div className="d-flex">
-                                <div className="me-3 mt-1 text-primary">
-                                   <FaArrowRight />
-                                </div>
-                                <div>
-                                   <h5 className="fw-bold text-dark">{modul.title}</h5>
-                                   <p className="text-muted mb-0">{modul.desc}</p>
-                                </div>
-                             </div>
+                <div className="card-header bg-light border-0 p-4">
+                  <h3 className="fw-bold text-center mb-0">FAS Modülleri ve İşlevleri</h3>
+                </div>
+                <div className="card-body p-0">
+                  <div className="row g-0">
+                    {[
+                      { title: 'Müşteri Kabul', desc: 'TDS çerçevesinde müşterinin kabulü ya da reddedilmesi süreçleri.' },
+                      { title: 'Denetim Dosyası', desc: 'Denetim döneminin oluşturulması ve dosya yönetimi.' },
+                      { title: 'Ön Çalışma ve Planlama', desc: 'TDS kapsamında çalışma planı ve ekip görevlendirmesi.' },
+                      { title: 'Risk Anketi', desc: 'TFRS, İşletme Çevresi, Nakit Döngüsü gibi konularda risk tespiti.' },
+                      { title: 'Risk Değerlendirme', desc: 'Risklerin hesaplarla ilişkisi, maddi doğruluk/kontrol testi kararları.' },
+                      { title: 'Kontrol Testi', desc: 'Risklere yönelik sonuçların değerlendirilmesi.' },
+                      { title: 'Maddi Doğruluk Testleri', desc: 'Entegre programlardan aktarılan veriler üzerinde işlem yapılması.' },
+                      { title: 'Çalışma Mizanı', desc: 'Veriler üzerinden otomatik mizan ve mali tablo oluşturma.' },
+                      { title: 'Düzeltme İşlemleri', desc: 'Mali tablo dönüşümü için otomatik düzeltme fişleri.' },
+                      { title: 'Raporlama', desc: 'Bilanço sonrası olaylar, süreklilik analizi ve otomatik rapor üretimi.' },
+                    ].map((modul) => (
+                      <div key={modul.title} className="col-md-6 p-4 border-bottom border-end-md">
+                        <div className="d-flex">
+                          <div className="me-3 mt-1 text-primary">
+                            <FaArrowRight />
                           </div>
-                       ))}
-                    </div>
-                 </div>
+                          <div>
+                            <h5 className="fw-bold text-dark">{modul.title}</h5>
+                            <p className="text-muted mb-0">{modul.desc}</p>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
               </div>
 
               {/* Footer Note */}
               <div className="alert alert-primary border-0 d-flex align-items-center justify-content-center p-4 rounded-4" role="alert">
-                  <FaShieldAlt className="text-primary me-3" size={24} />
-                  <div className="text-primary fw-bold">
-                     Mevzuat takibi ve yazılım geliştirme işlemleri TÜRMOB tarafından gerçekleştirilmektedir.
-                  </div>
+                <FaShieldAlt className="text-primary me-3" size={24} />
+                <div className="text-primary fw-bold">
+                  Mevzuat takibi ve yazılım geliştirme işlemleri TÜRMOB tarafından gerçekleştirilmektedir.
+                </div>
               </div>
 
             </div>
