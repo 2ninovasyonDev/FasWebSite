@@ -61,7 +61,7 @@ export default async function handler(req, res) {
               ${selection.modules.map(m => `<li style="margin-bottom: 5px;">${m}</li>`).join('')}
             </ul>
           </div>
-          
+           
           <hr style="border: none; border-top: 1px solid #eee; margin: 20px 0;" />
           <p style="font-size: 12px; color: #999;">Bu mail fas-audit.com.tr web sitesi üzerinden gönderilmiştir.</p>
         </div>
